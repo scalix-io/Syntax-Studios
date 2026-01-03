@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntax studios | Learn HTML Editing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #d4af37;
+            --accent-color: #f5f5f5;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --white: #ffffff;
+            --light-gray: #f8f8f8;
+            --border-color: #eaeaea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Home Page */
+        .home-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+        }
+
+        .business-points {
+            margin-bottom: 50px;
+        }
+
+        .business-points h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .points-list {
+            list-style: none;
+        }
+
+        .points-list li {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .points-list li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-size: 2rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid var(--secondary-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 40px;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+        .privacy-policies {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .privacy-policies a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .privacy-policies a:hover {
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        /* Login Page */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            transition: color 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: var(--primary-color);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .login-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .login-form p {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #c19b2c;
+        }
+
+        /* Products Page */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .products-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--white);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .product-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .view-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .view-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* Product Options Page */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .option-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .option-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .option-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* SWAPPED INTERFACES - Lessons now uses Resources style, Resources now uses Lessons style */
+        
+        /* Resources Page (using chat style) */
+        .content-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chat-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .chat-message {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chat-message:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .message-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .message-time {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .message-content {
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* Fixed Code Block */
+        .code-block {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+            position: relative;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            z-index: 1;
+        }
+
+        /* Lessons Page (using resources list style) */
+        .resources-list {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .resource-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .download-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Error Message */
+        .error-message {
+            background-color: #fee;
+            color: #c33;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--border-color);
+        }
+
+        /* Full Page Template View */
+        .template-fullpage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 2000;
+            display: none;
+        }
+
+        .template-fullpage.active {
+            display: block;
+        }
+
+        .template-header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .template-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .close-template {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .template-iframe {
+            width: 100%;
+            height: calc(100% - 60px);
+            border: none;
+        }
+
+        /* PDF Viewer Modal */
+        .pdf-viewer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 2000;
+            display: none;
+        }
+
+        .pdf-viewer-modal.active {
+            display: block;
+        }
+
+        .pdf-header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-header h3 {
+            font-size: 1.2rem;
+            flex: 1;
+            margin-right: 20px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .pdf-download-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .pdf-download-btn:hover {
+            background-color: #c19b2c;
+        }
+
+        .close-pdf {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .pdf-iframe {
+            width: 100%;
+            height: calc(100% - 60px);
+            border: none;
+        }
+
+        /* View Button for PDFs */
+        .view-pdf-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-pdf-btn:hover {
+            background-color: #c19b2c;
+        }
+
+        /* PDF Actions Container */
+        .pdf-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pdf-actions .view-pdf-btn,
+        .pdf-actions .download-btn {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .business-points h1 {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .resource-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .resource-info {
+                width: 100%;
+            }
+            
+            .download-btn {
+                align-self: flex-end;
+            }
+            
+            .code-block {
+                font-size: 14px;
+                padding: 15px;
+            }
+
+            .pdf-header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .pdf-header h3 {
+                order: 1;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .pdf-download-btn {
+                order: 2;
+                flex: 1;
+            }
+
+            .close-pdf {
+                order: 3;
+            }
+
+            .pdf-actions {
+                flex-direction: column;
+            }
+
+            .pdf-actions .view-pdf-btn,
+            .pdf-actions .download-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <div class="home-page">
+                <div class="business-points">
+                    <h1></h1>
+                    <ul class="points-list">
+                        <li>Learn from industry experts with 2+ years experience</li>
+                        <li>Hands-on projects with real-world applications</li>
+                        <li>Personalized learning paths for all skill developmet</li>
+                        <li>Access to exclusive templates and resources</li>
+                        <li>Community support and mentorship</li>
+                    </ul>
+                </div>
+                <button id="learn-html-btn" class="cta-button">
+                    Start Learning HTML Editing
+                </button>
+                <div class="privacy-policies">
+                    <p>By continuing, you agree to our <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms of Service</a>. We respect your privacy and are committed to protecting your personal data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="container">
+            <button class="back-button" onclick="goToPage('home-page')">
+                ← Back
+            </button>
+            <div class="login-form">
+                <h2>Welcome Back</h2>
+                <p>Enter your mobile number to access your learning materials</p>
+                <div class="error-message" id="login-error"></div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric">
+                </div>
+                <button class="login-btn" onclick="login()">
+                    <span id="login-text">Continue </span>
+                    <span id="login-loading" class="loading" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page">
+        <div class="container">
+            <button class="back-button" onclick="goToPage('login-page')">
+                ← Back to Login
+            </button>
+            <div class="products-header">
+                <h2>Available Courses</h2>
+                <div class="search-box">
+                    <i class="search-icon">🔍</i>
+                    <input type="text" id="search-input" placeholder="Search courses by name...">
+                </div>
+            </div>
+            <div id="products-list" class="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Options Page -->
+    <div id="options-page" class="page">
+        <div class="container">
+            <button class="back-button" onclick="goToPage('products-page')">
+                ← Back to Courses
+            </button>
+            <h2 id="product-title" style="margin-bottom: 20px;"></h2>
+            <p id="product-description" style="color: var(--text-secondary); margin-bottom: 40px;"></p>
+            <div class="options-grid">
+                <div class="option-card" onclick="openLessons()">
+                    <div class="option-icon">📁</div>
+                    <h3>Resources Pack</h3>
+                    <p>View and download codes, cheat sheets, and reference materials</p>
+                </div>
+                <div class="option-card" onclick="openResources()">
+                    <div class="option-icon">📚</div>
+                    <h3>Lessons Pack</h3>
+                    <p>Interactive tutorials , and step-by-step guides</p>
+                </div>
+                <div class="option-card" onclick="openTemplate()">
+                    <div class="option-icon">🖼️</div>
+                    <h3>View Template</h3>
+                    <p>Explore live website templates and examples</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons Page (NOW USING RESOURCES LIST STYLE) -->
+    <div id="lessons-page" class="page">
+        <div class="container">
+            <div class="content-header">
+                <div>
+                    <button class="back-button" onclick="goToPage('options-page')">
+                        ← Back to Options
+                    </button>
+                    <h2>Learning resources</h2>
+                    <p style="color: var(--text-secondary);">Download Resources and study materials</p>
+                </div>
+            </div>
+            <div class="content-container">
+                <div id="lessons-list" class="resources-list">
+                    <!-- Lessons will be loaded here in list style -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Page (NOW USING CHAT STYLE) -->
+    <div id="resources-page" class="page">
+        <div class="container">
+            <div class="content-header">
+                <div>
+                    <button class="back-button" onclick="goToPage('options-page')">
+                        ← Back to Options
+                    </button>
+                    <h></h></h2>
+                    <p style="color: var(--text-secondary);">View and download PDF learning materials</p>
+                </div>
+            </div>
+            <div class="content-container">
+                <div id="resources-chat" class="chat-container">
+                    <!-- Resources will be loaded here in chat style -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Page Template View -->
+    <div id="template-fullpage" class="template-fullpage">
+        <div class="template-header">
+            <h3>Website Template Preview</h3>
+            <button class="close-template" onclick="closeTemplate()">× Close</button>
+        </div>
+        <iframe id="template-iframe" class="template-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdf-viewer-modal" class="pdf-viewer-modal">
+        <div class="pdf-header">
+            <h3 id="pdf-title">PDF Document</h3>
+            <button id="pdf-download-btn" class="pdf-download-btn">Download PDF</button>
+            <button class="close-pdf" onclick="closePdfViewer()">× Close</button>
+        </div>
+        <iframe id="pdf-iframe" class="pdf-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+
+    <!-- Import Firebase SDKs -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7w890dILSJWLSBkm1Tw7b0Ge0MvIhqOQ",
+            authDomain: "scalix-fe459.firebaseapp.com",
+            projectId: "scalix-fe459",
+            storageBucket: "scalix-fe459.firebasestorage.app",
+            messagingSenderId: "267182050998",
+            appId: "1:267182050998:web:127511b2754c5ba7012017"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // Make Firebase available globally
+        window.firebaseApp = app;
+        window.firestore = db;
+        window.firebaseStorage = storage;
+        window.firebaseFunctions = { collection, getDocs, query, where, orderBy };
+    </script>
+
+    <script>
+        // State management
+        let currentProductId = null;
+        let allProducts = [];
+        let currentUserMobile = null;
+        let currentPdfUrl = null;
+        let currentPdfName = null;
+
+        // Page navigation
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Initialize event listeners when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Home page button
+            document.getElementById('learn-html-btn').addEventListener('click', function() {
+                goToPage('login-page');
+            });
+
+            // Search functionality
+            document.getElementById('search-input').addEventListener('input', function(e) {
+                filterProducts(e.target.value);
+            });
+
+            // Enter key in mobile input
+            document.getElementById('mobile').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+
+            // Close template with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeTemplate();
+                    closePdfViewer();
+                }
+            });
+
+            // PDF download button
+            document.getElementById('pdf-download-btn').addEventListener('click', function() {
+                if (currentPdfUrl) {
+                    downloadResource(currentPdfUrl, currentPdfName || 'document.pdf');
+                }
+            });
+        });
+
+        // Login function
+        async function login() {
+            const mobile = document.getElementById('mobile').value.trim();
+            const errorEl = document.getElementById('login-error');
+            const loginText = document.getElementById('login-text');
+            const loading = document.getElementById('login-loading');
+
+            if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
+                errorEl.textContent = 'Please enter a valid 10-digit mobile number';
+                errorEl.classList.add('active');
+                return;
+            }
+
+            loginText.style.display = 'none';
+            loading.style.display = 'inline-block';
+
+            try {
+                // Check if mobile number exists in allowed users
+                const { collection, getDocs, query, where } = window.firebaseFunctions;
+                const accessRef = collection(window.firestore, 'manageAccess');
+                const q = query(accessRef, where('mobile', '==', mobile));
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    currentUserMobile = mobile;
+                    errorEl.classList.remove('active');
+                    await loadProducts();
+                    goToPage('products-page');
+                } else {
+                    errorEl.textContent = 'Access denied. Please contact administrator.';
+                    errorEl.classList.add('active');
+                }
+            } catch (error) {
+                errorEl.textContent = 'Error connecting to server. Please try again.';
+                errorEl.classList.add('active');
+                console.error('Login error:', error);
+            } finally {
+                loginText.style.display = 'inline';
+                loading.style.display = 'none';
+            }
+        }
+
+        // Load products from Firestore
+        async function loadProducts() {
+            const productsList = document.getElementById('products-list');
+            productsList.innerHTML = '<div class="empty-state"><i>📚</i><p>Loading courses...</p></div>';
+
+            try {
+                const { collection, getDocs } = window.firebaseFunctions;
+                const productsRef = collection(window.firestore, 'products');
+                const querySnapshot = await getDocs(productsRef);
+
+                if (querySnapshot.empty) {
+                    productsList.innerHTML = '<div class="empty-state"><i>📚</i><p>No courses available yet.</p></div>';
+                    return;
+                }
+
+                allProducts = [];
+                let html = '';
+
+                querySnapshot.forEach((doc) => {
+                    const product = {
+                        id: doc.id,
+                        ...doc.data()
+                    };
+                    allProducts.push(product);
+
+                    html += `
+                        <div class="product-card">
+                            <div class="product-content">
+                                <h3>${product.name || 'Untitled Course'}</h3>
+                                <p>${product.description || 'No description available'}</p>
+                                <button class="view-btn" onclick="viewProduct('${doc.id}')">View Course</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                productsList.innerHTML = html;
+            } catch (error) {
+                productsList.innerHTML = '<div class="empty-state"><i>⚠️</i><p>Error loading courses. Please try again.</p></div>';
+                console.error('Error loading products:', error);
+            }
+        }
+
+        // Filter products by search
+        function filterProducts(searchTerm) {
+            const filteredProducts = allProducts.filter(product =>
+                product.name && product.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            const productsList = document.getElementById('products-list');
+            
+            if (filteredProducts.length === 0) {
+                productsList.innerHTML = '<div class="empty-state"><i>🔍</i><p>No courses found matching your search.</p></div>';
+                return;
+            }
+
+            let html = '';
+            filteredProducts.forEach(product => {
+                html += `
+                    <div class="product-card">
+                        <div class="product-content">
+                            <h3>${product.name || 'Untitled Course'}</h3>
+                            <p>${product.description || 'No description available'}</p>
+                            <button class="view-btn" onclick="viewProduct('${product.id}')">View Course</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            productsList.innerHTML = html;
+        }
+
+        // View product details
+        function viewProduct(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            currentProductId = productId;
+            document.getElementById('product-title').textContent = product.name || 'Course';
+            document.getElementById('product-description').textContent = product.description || '';
+            goToPage('options-page');
+        }
+
+        // Open lessons page (NOW USING RESOURCES LIST STYLE)
+        async function openLessons() {
+            const lessonsList = document.getElementById('lessons-list');
+            lessonsList.innerHTML = '<div class="empty-state"><i>📚</i><p>Loading lessons...</p></div>';
+            
+            try {
+                const { collection, getDocs, query, where } = window.firebaseFunctions;
+                const lessonsRef = collection(window.firestore, 'lessons');
+                const q = query(lessonsRef, where('productId', '==', currentProductId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    lessonsList.innerHTML = '<div class="empty-state"><i>📁</i><p>No Resources available for this course yet.</p></div>';
+                    goToPage('lessons-page');
+                    return;
+                }
+
+                let lessons = [];
+                querySnapshot.forEach((doc) => {
+                    lessons.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort by timestamp if available (oldest first)
+                lessons.sort((a, b) => {
+                    const timeA = a.timestamp ? a.timestamp.toDate().getTime() : 0;
+                    const timeB = b.timestamp ? b.timestamp.toDate().getTime() : 0;
+                    return timeA - timeB;
+                });
+
+                let html = '';
+                lessons.forEach((lesson) => {
+                    const contentPreview = lesson.content ? 
+                        (lesson.content.length > 100 ? lesson.content.substring(0, 100) + '...' : lesson.content) : '';
+                    
+                    html += `
+                        <div class="resource-item">
+                            <div class="resource-info">
+                                <h4>${lesson.author || 'Instructor'}</h4>
+                                <p>${contentPreview}</p>
+                            </div>
+                            <button class="download-btn" onclick="viewLessonDetail('${lesson.id}')">
+                                View
+                            </button>
+                        </div>
+                    `;
+                });
+
+                lessonsList.innerHTML = html;
+                goToPage('lessons-page');
+            } catch (error) {
+                lessonsList.innerHTML = '<div class="empty-state"><i>⚠️</i><p>Error loading lessons. Please try again.</p></div>';
+                console.error('Error loading lessons:', error);
+            }
+        }
+
+        // View lesson detail in modal
+        async function viewLessonDetail(lessonId) {
+            try {
+                const { collection, getDocs, query, where } = window.firebaseFunctions;
+                const lessonsRef = collection(window.firestore, 'lessons');
+                const q = query(lessonsRef, where('__name__', '==', lessonId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    alert('Lesson not found');
+                    return;
+                }
+
+                const lesson = querySnapshot.docs[0].data();
+                const timestamp = lesson.timestamp ? lesson.timestamp.toDate() : new Date();
+                
+                let lessonDetail = `
+                    <div class="chat-message">
+                        <div class="message-header">
+                            <span class="message-author">${lesson.author || 'Instructor'}</span>
+                            <span class="message-time">${formatDate(timestamp)}</span>
+                        </div>
+                        <div class="message-content">
+                            ${lesson.content || ''}
+                `;
+                
+                if (lesson.code) {
+                    lessonDetail += `
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre>${lesson.code}</pre>
+                        </div>
+                    `;
+                }
+                
+                lessonDetail += `</div></div>`;
+                
+                // Create modal for lesson detail
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.cssText = `
+                    display: flex;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    z-index: 1000;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 20px;
+                `;
+                
+                modal.innerHTML = `
+                    <div class="modal-content" style="
+                        background: var(--white);
+                        border-radius: 12px;
+                        width: 90%;
+                        max-width: 800px;
+                        max-height: 90vh;
+                        overflow-y: auto;
+                        padding: 30px;
+                    ">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">Lesson Detail</h3>
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                                background: none;
+                                border: none;
+                                font-size: 1.5rem;
+                                cursor: pointer;
+                                color: var(--text-secondary);
+                            ">×</button>
+                        </div>
+                        ${lessonDetail}
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close modal on outside click
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error loading lesson detail:', error);
+                alert('Error loading lesson detail');
+            }
+        }
+
+        // Open resources page (NOW USING CHAT STYLE)
+        async function openResources() {
+            const resourcesChat = document.getElementById('resources-chat');
+            resourcesChat.innerHTML = '<div class="empty-state"><i>📁</i><p>Loading resources...</p></div>';
+            
+            try {
+                const { collection, getDocs, query, where } = window.firebaseFunctions;
+                const resourcesRef = collection(window.firestore, 'resources');
+                const q = query(resourcesRef, where('productId', '==', currentProductId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    resourcesChat.innerHTML = '<div class="empty-state"><i>📚</i><p>No lessons available for this course yet.</p></div>';
+                    goToPage('resources-page');
+                    return;
+                }
+
+                let resources = [];
+                querySnapshot.forEach((doc) => {
+                    resources.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort resources by date (oldest first, new ones at bottom)
+                resources.sort((a, b) => {
+                    const dateA = a.createdAt ? a.createdAt.toDate().getTime() : 0;
+                    const dateB = b.createdAt ? b.createdAt.toDate().getTime() : 0;
+                    return dateA - dateB; // Ascending order (oldest first)
+                });
+
+                let html = '';
+                resources.forEach((resource) => {
+                    const date = resource.createdAt ? resource.createdAt.toDate() : new Date();
+                    const pdfUrl = resource.pdfUrl || resource.fileUrl || '';
+                    const hasPdf = pdfUrl && pdfUrl.trim() !== '';
+                    
+                    html += `
+                        <div class="chat-message">
+                            <div class="message-header">
+                                <span class="message-author">${resource.name || 'Resource'}</span>
+                                <span class="message-time">${formatDate(date)}</span>
+                            </div>
+                            <div class="message-content">
+                                <p>${resource.description || ''}</p>
+                                ${hasPdf ? `
+                                    <div class="pdf-actions">
+                                        <button class="view-pdf-btn" onclick="openPdfViewer('${pdfUrl}', '${resource.name || 'PDF Document'}')">
+                                            View PDF
+                                        </button>
+                                        <button class="download-btn" onclick="downloadResource('${pdfUrl}', '${resource.name || 'document.pdf'}')">
+                                            Download PDF
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                resourcesChat.innerHTML = html;
+                goToPage('resources-page');
+            } catch (error) {
+                resourcesChat.innerHTML = '<div class="empty-state"><i>⚠️</i><p>Error loading resources. Please try again.</p></div>';
+                console.error('Error loading resources:', error);
+            }
+        }
+
+        // Open PDF viewer
+        function openPdfViewer(pdfUrl, pdfName) {
+            currentPdfUrl = pdfUrl;
+            currentPdfName = pdfName;
+            
+            document.getElementById('pdf-title').textContent = pdfName || 'PDF Document';
+            
+            // Handle Google Drive URLs for proper viewing
+            let viewUrl = pdfUrl;
+            if (pdfUrl.includes('drive.google.com')) {
+                // Convert Google Drive view link to preview link
+                let fileId = '';
+                if (pdfUrl.includes('/d/')) {
+                    fileId = pdfUrl.split('/d/')[1]?.split('/')[0] || '';
+                } else if (pdfUrl.includes('id=')) {
+                    fileId = pdfUrl.split('id=')[1]?.split('&')[0] || '';
+                }
+                
+                if (fileId) {
+                    viewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+                }
+            }
+            
+            document.getElementById('pdf-iframe').src = viewUrl;
+            document.getElementById('pdf-viewer-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close PDF viewer
+        function closePdfViewer() {
+            document.getElementById('pdf-viewer-modal').classList.remove('active');
+            document.getElementById('pdf-iframe').src = '';
+            document.body.style.overflow = 'auto';
+            
+            // Reset state
+            currentPdfUrl = null;
+            currentPdfName = null;
+        }
+
+        // Open template in full page
+        async function openTemplate() {
+            try {
+                const product = allProducts.find(p => p.id === currentProductId);
+                if (!product || !product.templateUrl) {
+                    alert('No template available for this course.');
+                    return;
+                }
+
+                document.getElementById('template-iframe').src = product.templateUrl;
+                document.getElementById('template-fullpage').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } catch (error) {
+                console.error('Error opening template:', error);
+                alert('Error loading template. Please try again.');
+            }
+        }
+
+        // Close template
+        function closeTemplate() {
+            document.getElementById('template-fullpage').classList.remove('active');
+            document.getElementById('template-iframe').src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Download resource
+        async function downloadResource(fileUrl, fileName) {
+            try {
+                // Handle Google Drive URLs for proper downloading
+                let downloadUrl = fileUrl;
+                if (fileUrl.includes('drive.google.com')) {
+                    let fileId = '';
+                    if (fileUrl.includes('/d/')) {
+                        fileId = fileUrl.split('/d/')[1]?.split('/')[0] || '';
+                    } else if (fileUrl.includes('id=')) {
+                        fileId = fileUrl.split('id=')[1]?.split('&')[0] || '';
+                    }
+                    
+                    if (fileId) {
+                        downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                    }
+                }
+                
+                // Create a temporary link and trigger download
+                const response = await fetch(downloadUrl);
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName || 'document.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+            } catch (error) {
+                console.error('Error downloading resource:', error);
+                
+                // Fallback: open in new tab for download
+                if (fileUrl) {
+                    window.open(fileUrl, '_blank');
+                } else {
+                    alert('Error downloading file. Please try again.');
+                }
+            }
+        }
+
+        // Copy code to clipboard
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const code = codeBlock.querySelector('pre').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        // Format date
+        function formatDate(date) {
+            if (!date) return '';
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Initialize app
+        window.addEventListener('load', function() {
+            console.log('App initialized successfully');
+        });
+    </script>
+</body>
+</html>
